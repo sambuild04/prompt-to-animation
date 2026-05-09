@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Motion Forge — AI Agent Avatar Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow" aria-hidden="true">
+      <span class="glow glow-cyan"></span>
+      <span class="glow glow-violet"></span>
+      <span class="glow glow-coral"></span>
+    </div>
+
+    <main class="app-shell">
+      <aside class="panel prompt-panel" aria-label="Input panel">
+        <header class="brand-row">
+          <a class="brand" href="#" aria-label="Motion Forge home">
+            <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+              <defs>
+                <linearGradient id="brand-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#35d0ff" />
+                  <stop offset="55%" stop-color="#9770ff" />
+                  <stop offset="100%" stop-color="#ff6d63" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M5 23 C 9 5, 14 5, 16 16 S 23 27, 27 9"
+                stroke="url(#brand-grad)"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <circle cx="16" cy="16" r="2.6" fill="#9770ff" />
+            </svg>
+            <div class="brand-text">
+              <strong>Motion Forge</strong>
+              <span>AI agent avatar studio</span>
+            </div>
+          </a>
+
+          <span id="ai-status" class="status-pill" data-state="idle" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Checking AI…</span>
+          </span>
+        </header>
+
+        <section class="prompt-section">
+          <div class="section-head">
+            <label for="description">Describe your avatar character</label>
+            <span class="muted">Head + shoulders portrait. Be visual.</span>
+          </div>
+          <textarea id="description" spellcheck="false" rows="5">A friendly orange fox character with a fluffy tail, big bright amber eyes, soft cream-colored chest fur, and a warm welcoming demeanor. Wears a small dark green scarf.</textarea>
+        </section>
+
+        <section class="style-section">
+          <div class="section-head">
+            <h3>Style</h3>
+            <span class="muted">Pick a visual treatment</span>
+          </div>
+          <div id="style-chips" class="style-chips" role="radiogroup" aria-label="Visual style preset"></div>
+        </section>
+
+        <section class="upload-card" aria-label="Reference image">
+          <div class="section-head">
+            <h3>Reference (optional)</h3>
+            <span class="muted">Lock the character look</span>
+          </div>
+          <label class="dropzone" for="image-upload" id="image-dropzone">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="dropzone-icon">
+              <path
+                d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <strong>Drop image or click to upload</strong>
+            <span class="muted">PNG, JPEG, WebP, or GIF · up to 6 MB</span>
+          </label>
+          <input
+            id="image-upload"
+            type="file"
+            accept="image/png,image/jpeg,image/webp,image/gif"
+          />
+          <div id="image-preview" class="image-preview" hidden>
+            <img id="uploaded-image-preview" alt="Uploaded reference" />
+            <div class="image-meta">
+              <strong id="uploaded-image-name"></strong>
+              <button id="clear-image" type="button" class="ghost-button">Remove</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="checklist-section" aria-label="Expressions">
+          <div class="section-head">
+            <h3>Expressions</h3>
+            <span class="muted">Static facial poses · ~$0.05 each</span>
+          </div>
+          <div id="expression-checklist" class="checklist"></div>
+        </section>
+
+        <section class="checklist-section" aria-label="Gestures">
+          <div class="section-head">
+            <h3>Gestures</h3>
+            <span class="muted">Smooth motion clips · ~$0.30 each (Sora 2)</span>
+          </div>
+          <div id="gesture-checklist" class="checklist"></div>
+        </section>
+
+        <div class="action-row">
+          <button id="generate" class="primary-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3l1.7 5.2H19l-4.4 3.2 1.7 5.2L12 13.4 7.7 16.6l1.7-5.2L5 8.2h5.3z" fill="currentColor" />
+            </svg>
+            <span id="generate-label">Generate Avatar</span>
+          </button>
+        </div>
+
+        <p class="hint" id="cost-hint">
+          Estimated cost: <strong id="cost-estimate">$1.85</strong> · ~3 minutes.
+          <br>
+          One <strong>gpt-image-2</strong> anchor + selected expressions, plus
+          <strong>Sora 2</strong> gestures. Background removal and playback run free in your browser.
+        </p>
+      </aside>
+
+      <section class="workbench" aria-label="Output panel">
+        <header class="workbench-header">
+          <div class="scene-info">
+            <span class="eyebrow">Live avatar preview</span>
+            <strong id="scene-name">Motion Forge</strong>
+            <span id="scene-subtitle">Describe your character and click Generate Avatar.</span>
+          </div>
+          <div class="export-bar" role="group" aria-label="Export actions">
+            <button id="export-zip" type="button" class="export-button export-button-primary" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 3h9l3 3v15H6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M11 3v3 M13 6v3 M11 9v3 M13 12v4h-2v-4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+              </svg>
+              <span>Download bundle</span>
+            </button>
+            <button id="export-snippet" type="button" class="export-button" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 8l-5 4 5 4 M15 8l5 4-5 4 M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Copy code</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="workbench-body">
+          <section class="stage-section" aria-label="Avatar preview">
+            <div class="stage-frame">
+              <div id="avatar-stage" class="avatar-stage" aria-label="Generated avatar preview"></div>
+
+              <div id="generation-overlay" class="generation-overlay" role="status" aria-live="polite" hidden>
+                <div class="loader-ring" aria-hidden="true"></div>
+                <strong id="generation-title">Generating avatar</strong>
+                <span id="generation-message">Calling gpt-image-2 for the anchor portrait…</span>
+                <div class="progress-track" aria-hidden="true">
+                  <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <span id="generation-step" class="generation-step muted">step 1 of 14</span>
+              </div>
+            </div>
+
+            <p id="interaction-hint" class="interaction-hint">
+              <strong>Click</strong> the avatar — every click cycles a different reaction.
+              <strong>Pick a mood</strong> from the library on the right; reactions return to it.
+              Selecting <strong>speaking</strong> animates the mouth as if talking.
+            </p>
+          </section>
+
+          <section class="library-section" aria-label="Asset library">
+            <header class="library-header">
+              <h3>Asset library</h3>
+              <span class="muted">Click any tile to apply · click <span class="kbd-mini">↻</span> to regenerate</span>
+            </header>
+            <div class="library-block">
+              <h4 class="library-block-title">Anchor</h4>
+              <div id="anchor-tile" class="library-grid"></div>
+            </div>
+            <div class="library-block">
+              <h4 class="library-block-title">Expressions</h4>
+              <div id="expression-grid" class="library-grid"></div>
+            </div>
+            <div class="library-block">
+              <h4 class="library-block-title">Gestures</h4>
+              <div id="gesture-grid" class="library-grid"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div id="snippet-modal" class="snippet-modal" hidden>
+      <div class="snippet-modal-card">
+        <header class="snippet-modal-head">
+          <h3>Drop into your app</h3>
+          <button id="snippet-modal-close" type="button" class="ghost-button">Close</button>
+        </header>
+        <div class="snippet-modal-body">
+          <div class="snippet-block">
+            <div class="snippet-block-head">
+              <strong>React (Samuel / screen-voice-agent)</strong>
+              <button class="ghost-button" data-copy="react-snippet" type="button">Copy</button>
+            </div>
+            <pre id="react-snippet"></pre>
+          </div>
+          <div class="snippet-block">
+            <div class="snippet-block-head">
+              <strong>Vanilla JavaScript</strong>
+              <button class="ghost-button" data-copy="vanilla-snippet" type="button">Copy</button>
+            </div>
+            <pre id="vanilla-snippet"></pre>
+          </div>
+          <div class="snippet-block">
+            <div class="snippet-block-head">
+              <strong>Wire to OpenAI Realtime API</strong>
+              <button class="ghost-button" data-copy="realtime-snippet" type="button">Copy</button>
+            </div>
+            <pre id="realtime-snippet"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
