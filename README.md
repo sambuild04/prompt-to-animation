@@ -1,6 +1,6 @@
 # Prompt to Animation
 
-> **Type a description, get a downloadable interactive character.** A free, open-source alternative to Rive for AI agents, indie games, AI avatars, and onboarding mascots. Powered by GPT-Image-2 + Sora 2. Runs in your browser. No animator, no learning curve, no Rive seat.
+> **Type a description, get a downloadable interactive character.** An open-source alternative to Rive for AI agents, indie games, AI avatars, and onboarding mascots. Powered by GPT-Image-2 + Sora 2. Runs in your browser. No animator, no learning curve, no Rive seat.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node 18+](https://img.shields.io/badge/node-%E2%89%A518-brightgreen.svg)](#run-it-locally)
