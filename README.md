@@ -232,7 +232,4 @@ If you ship something interesting with it — a Discord bot, a VTuber rig, an AI
 
 ---
 
-## Keywords
-
-`prompt-to-animation` · `AI animation generator` · `Rive alternative` · `Lottie alternative` · `AI avatar generator` · `talking avatar` · `AI agent face` · `interactive AI mascot` · `GPT-Image-2 animation` · `Sora 2 animation` · `ChatGPT avatar` · `AI VTuber` · `open source Rive` · `prompt to character` · `text to animation` · `AI mascot generator` · `transparent PNG sequence` · `2D character generator` · `free Rive alternative` · `no-code animation`
 
